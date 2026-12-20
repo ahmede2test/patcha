@@ -1,13 +1,37 @@
 /* Patcha — offline-first service worker.
-   The whole site is one HTML file, so a single cached document is enough
-   for the menu, photos and phone/WhatsApp links to work offline. */
-const V = 'patcha-v3';
-const SHELL = ['./', './index.html', './menu/patcha-menu.pdf'];
+   Caches the page, its stylesheet, script, fonts and photos on first visit,
+   so the menu, gallery and phone/WhatsApp links all work offline. */
+const V = 'patcha-v4';
+const SHELL = [
+  './',
+  './index.html',
+  './assets/app.css',
+  './assets/app.js',
+  './assets/fonts/el-messiri-arabic.woff2',
+  './assets/fonts/el-messiri-latin.woff2',
+  './assets/fonts/cairo-arabic.woff2',
+  './assets/fonts/cairo-latin.woff2',
+  './assets/fonts/playfair-latin.woff2',
+  './assets/img/opt/hero-sign-crop-760.webp',
+  './assets/img/opt/hero-sign-crop-480.webp',
+  './assets/img/opt/about-560.webp',
+  './assets/img/opt/facade-640.webp',
+  './assets/img/opt/seat-640.webp',
+  './assets/img/opt/mains-560.webp',
+  './assets/img/opt/pizza-560.webp',
+  './assets/img/opt/burger-560.webp',
+  './assets/img/opt/iced-560.webp',
+  './assets/img/opt/dessert-560.webp'
+];
 const FALLBACK = './index.html';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(V).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(V)
+      .then((c) => Promise.allSettled(SHELL.map((u) =>
+        fetch(u, { cache: 'no-cache' }).then((res) => { if (res.ok) return c.put(u, res); })
+      )))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -37,7 +61,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* everything else: cache first */
+  /* everything else (css, js, fonts, photos): cache first, then fill the cache */
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(V).then((c) => c.put(req, copy)); }
