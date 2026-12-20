@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://patcha-cafe.github.io/sitemap.xml
