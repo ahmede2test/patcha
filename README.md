@@ -91,6 +91,8 @@
 
 من الإعدادات: **Settings → Pages → Source: Deploy from a branch → Branch: main → / (root)**
 
+> إذا اتحفظ الإعداد ومفيش build اتعمل، اعمل أي push جديد على `main` (حتى تعديل سطر واحد) عشان GitHub يبدأ البناء الأول.
+
 ## سجل التقني
 
 - بدون أي فريموورك أو build step — HTML/CSS/JS خالص، صفر طلبات لسيرفرات خارجية
