@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://patcha-cafe.github.io/sitemap.xml
+Sitemap: https://ahmede2test.github.io/patcha/sitemap.xml
